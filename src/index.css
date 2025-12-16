@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+	color-scheme: dark;
 }
 
 body {
-  @apply bg-slate-950 text-white antialiased;
+	@apply bg-slate-950 text-white antialiased;
 }
