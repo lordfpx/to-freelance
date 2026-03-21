@@ -1,5 +1,4 @@
 import { atom } from "jotai";
-import { nanoid } from "nanoid";
 
 export type DeductibleCharge = {
 	id: string;
@@ -38,9 +37,9 @@ export const DEFAULT_SIMULATION_DATA: SimulationData = {
 	monthlyNetSalary: 3800,
 	monthlyIncomeTaxRate: 0.11,
 	deductibleCharges: [
-		{ id: nanoid(), label: "Logiciels et abonnements", amount: 1800 },
-		{ id: nanoid(), label: "Matériel et amortissements", amount: 2200 },
-		{ id: nanoid(), label: "Frais de déplacement", amount: 1200 },
+		{ id: "default-charge-1", label: "Logiciels et abonnements", amount: 1800 },
+		{ id: "default-charge-2", label: "Matériel et amortissements", amount: 2200 },
+		{ id: "default-charge-3", label: "Frais de déplacement", amount: 1200 },
 	],
 	corporateTaxReducedRate: 0.15,
 	corporateTaxNormalRate: 0.25,
@@ -141,6 +140,10 @@ export const netSalaryAfterWithholdingAtom = atom((get) => {
 export const totalTakeHomeAtom = atom(
 	(get) => get(netSalaryAfterWithholdingAtom) + get(netDividendsAtom),
 );
+
+export function parseLocaleDecimal(value: string): number {
+	return Number(value.replace(",", "."));
+}
 
 export const currencyFormatter = new Intl.NumberFormat("fr-FR", {
 	style: "currency",

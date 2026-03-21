@@ -1,5 +1,5 @@
 import { cardClass, sectionTitleClass } from "../constants/ui";
-import { currencyFormatter } from "../state/simulation";
+import { currencyFormatter, parseLocaleDecimal } from "../state/simulation";
 import InlineDetail from "./InlineDetail";
 import LabeledInput from "./LabeledInput";
 
@@ -14,10 +14,6 @@ type SalaryInputsProps = {
 	onMonthlyNetSalaryChange: (value: number) => void;
 	onMonthlyTaxRateChange: (value: number) => void;
 };
-
-function parseLocaleDecimal(value: string) {
-	return Number(value.replace(",", "."));
-}
 
 function SalaryInputs({
 	monthlyNetSalary,
@@ -37,20 +33,23 @@ function SalaryInputs({
 				<LabeledInput
 					label="Salaire net mensuel visé (€)"
 					value={monthlyNetSalary}
+					min={0}
 					tooltip="Salaire net que vous souhaitez toucher sur la fiche de paie chaque mois."
-					onChange={(value) => onMonthlyNetSalaryChange(Number(value) || 0)}
+					onChange={(value) => onMonthlyNetSalaryChange(Math.max(0, Number(value) || 0))}
 				/>
 				<LabeledInput
 					label="Taux de prélèvement à la source mensuel"
 					suffix="%"
+					min={0}
+					max={100}
 					value={(monthlyTaxRate * 100).toFixed(1).replace(".", ",")}
 					tooltip="Taux communiqué par l'administration fiscale appliqué sur votre salaire net."
 					onChange={(value) =>
-						onMonthlyTaxRateChange((parseLocaleDecimal(value) || 0) / 100)
+						onMonthlyTaxRateChange(Math.min(1, Math.max(0, (parseLocaleDecimal(value) || 0) / 100)))
 					}
 				/>
-				<div className="my-2 h-px w-full bg-white/10" />
-				<div className="flex flex-col gap-2 text-sm text-white/80">
+				<div className="my-2 h-px w-full bg-slate-50/10" />
+				<div className="flex flex-col gap-2 text-sm text-slate-50/80">
 					<InlineDetail
 						label="Net annuel"
 						value={currencyFormatter.format(annualNetSalary)}

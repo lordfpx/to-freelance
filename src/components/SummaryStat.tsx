@@ -1,6 +1,6 @@
 import InfoTooltip from "./InfoTooltip";
 
-type Tone = "amber" | "cyan" | "jade";
+type Tone = "amber" | "cyan" | "jade" | "negative";
 
 type SummaryStatProps = {
 	label: string;
@@ -14,11 +14,12 @@ function SummaryStat({ label, value, tone, tooltip }: SummaryStatProps) {
 		amber: "text-amber-200",
 		cyan: "text-cyan-200",
 		jade: "text-emerald-200",
+		negative: "text-red-300",
 	} as const;
 
 	return (
-		<div className="rounded-xl border border-white/10 bg-white/5 px-3 py-3">
-			<p className="flex items-center gap-2 text-sm text-white/60">
+		<div className="rounded-xl border border-slate-50/10 bg-slate-50/5 px-3 py-3">
+			<p className="flex items-center gap-2 text-sm text-slate-50/60">
 				{label}
 				{tooltip && <InfoTooltip content={tooltip} label={`Aide : ${label}`} />}
 			</p>

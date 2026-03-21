@@ -8,6 +8,8 @@ type SimulationsPanelProps = {
 	onSelect: (id: string) => void;
 	onRename: (id: string) => void;
 	onDelete: (id: string) => void;
+	onExport: () => void;
+	onImportClick: () => void;
 	dateFormatter: Intl.DateTimeFormat;
 };
 
@@ -18,6 +20,8 @@ function SimulationsPanel({
 	onSelect,
 	onRename,
 	onDelete,
+	onExport,
+	onImportClick,
 	dateFormatter,
 }: SimulationsPanelProps) {
 	return (
@@ -25,13 +29,29 @@ function SimulationsPanel({
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<h2 className={sectionTitleClass}>Simulations sauvegardées</h2>
 
-				<button
-					type="button"
-					onClick={onCreate}
-					className="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
-				>
-					Nouvelle simulation
-				</button>
+				<div className="flex flex-wrap gap-2">
+					<button
+						type="button"
+						onClick={onExport}
+						className="rounded-lg border border-slate-50/20 bg-slate-50/5 px-3 py-2 text-sm font-semibold text-slate-50/80 transition hover:border-slate-50/40 hover:text-slate-50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
+					>
+						Exporter
+					</button>
+					<button
+						type="button"
+						onClick={onImportClick}
+						className="rounded-lg border border-slate-50/20 bg-slate-50/5 px-3 py-2 text-sm font-semibold text-slate-50/80 transition hover:border-slate-50/40 hover:text-slate-50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
+					>
+						Importer
+					</button>
+					<button
+						type="button"
+						onClick={onCreate}
+						className="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
+					>
+						Nouvelle simulation
+					</button>
+				</div>
 			</div>
 			<div className="mt-4 flex flex-col gap-3">
 				{simulations.map((simulation) => {
@@ -42,14 +62,14 @@ function SimulationsPanel({
 							className={`rounded-xl border px-4 py-3 transition ${
 								isActive
 									? "border-cyan-500/70 bg-cyan-500/10"
-									: "border-white/10 bg-white/5"
+									: "border-slate-50/10 bg-slate-50/5"
 							}`}
 						>
 							<div className="flex flex-wrap items-center justify-between gap-3">
 								<div>
 									<div className="flex items-center gap-2">
 										<p
-											className={`text-base font-semibold ${isActive ? "text-cyan-300" : "text-white"}`}
+											className={`text-base font-semibold ${isActive ? "text-cyan-300" : "text-slate-50"}`}
 										>
 											{simulation.name}
 										</p>
@@ -59,7 +79,7 @@ function SimulationsPanel({
 											</span>
 										)}
 									</div>
-									<p className="text-xs text-white/60">
+									<p className="text-xs text-slate-50/60">
 										Mise à jour :{" "}
 										{dateFormatter.format(new Date(simulation.updatedAt))}
 									</p>
@@ -68,7 +88,7 @@ function SimulationsPanel({
 									{!isActive && (
 										<button
 											type="button"
-											className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition hover:border-cyan-400 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
+											className="rounded-lg border border-slate-50/10 bg-slate-50/5 px-3 py-2 text-sm font-semibold text-slate-50 transition hover:border-cyan-400 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
 											onClick={() => onSelect(simulation.id)}
 										>
 											Ouvrir
@@ -76,7 +96,7 @@ function SimulationsPanel({
 									)}
 									<button
 										type="button"
-										className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
+										className="rounded-lg border border-slate-50/10 bg-slate-50/5 px-3 py-2 text-sm font-semibold text-slate-50 transition hover:border-slate-50/40 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-0"
 										onClick={() => onRename(simulation.id)}
 									>
 										Renommer

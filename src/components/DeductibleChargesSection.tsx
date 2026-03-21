@@ -38,7 +38,7 @@ function DeductibleChargesSection({
 					{deductibleCharges.map((charge) => (
 						<div
 							key={charge.id}
-							className="flex items-center gap-3 rounded-lg border border-white/5 bg-white/5 p-3"
+							className="flex items-center gap-3 rounded-lg border border-slate-50/5 bg-slate-50/5 p-3"
 						>
 							<input
 								value={charge.label}
@@ -46,7 +46,7 @@ function DeductibleChargesSection({
 									onUpdate(charge.id, "label", event.target.value)
 								}
 								placeholder="Nom de la charge"
-								className="w-3/4 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+								className="w-3/4 flex-1 rounded-lg border border-slate-50/10 bg-slate-50/5 px-3 py-2 text-sm text-slate-50 placeholder:text-slate-50/40 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
 							/>
 							<input
 								value={charge.amount || ""}
@@ -54,7 +54,7 @@ function DeductibleChargesSection({
 								onChange={(event) =>
 									onUpdate(charge.id, "amount", event.target.value)
 								}
-								className="w-1/4 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+								className="w-1/4 rounded-lg border border-slate-50/10 bg-slate-50/5 px-3 py-2 text-sm text-slate-50 placeholder:text-slate-50/40 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
 								placeholder="€"
 							/>
 							<button

@@ -1,6 +1,6 @@
-import SummaryStat from "./SummaryStat";
 import { cardClass, helperTextClass } from "../constants/ui";
 import { currencyFormatter } from "../state/simulation";
+import SummaryStat from "./SummaryStat";
 
 type ResultsSectionProps = {
 	resultBeforeTax: number;
@@ -20,12 +20,12 @@ function ResultsSection({
 	return (
 		<div className={cardClass}>
 			<div className="flex flex-col gap-3">
-				<h3 className="text-2xl font-semibold text-white">Résultats annuels</h3>
+				<h3 className="text-2xl font-semibold text-slate-50">Résultats annuels</h3>
 				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
 					<SummaryStat
 						label="Résultat avant IS"
 						value={currencyFormatter.format(resultBeforeTax)}
-						tone="amber"
+						tone={resultBeforeTax < 0 ? "negative" : "amber"}
 					/>
 					<SummaryStat
 						label="IS dû"
@@ -35,7 +35,7 @@ function ResultsSection({
 					<SummaryStat
 						label="Résultat distribuable"
 						value={currencyFormatter.format(distributableResult)}
-						tone="cyan"
+						tone={distributableResult < 0 ? "negative" : "cyan"}
 					/>
 					<SummaryStat
 						label="Dividendes nets (PFU)"

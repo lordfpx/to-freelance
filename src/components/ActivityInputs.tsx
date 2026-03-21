@@ -1,6 +1,6 @@
-import LabeledInput from "./LabeledInput";
 import { cardClass, helperTextClass, sectionTitleClass } from "../constants/ui";
 import { currencyFormatter } from "../state/simulation";
+import LabeledInput from "./LabeledInput";
 
 type ActivityInputsProps = {
 	tjm: number;
@@ -24,14 +24,17 @@ function ActivityInputs({
 				<LabeledInput
 					label="TJM HT (€)"
 					value={tjm}
+					min={0}
 					tooltip="Tarif journalier moyen facturé hors taxes (sans TVA ni frais refacturés)."
-					onChange={(value) => onTjmChange(Number(value) || 0)}
+					onChange={(value) => onTjmChange(Math.max(0, Number(value) || 0))}
 				/>
 				<LabeledInput
 					label="Jours facturés dans l'année"
 					value={daysWorked}
+					min={0}
+					max={365}
 					tooltip="Nombre de jours réellement facturés sur l'année (hors congés, prospection, administratif)."
-					onChange={(value) => onDaysWorkedChange(Number(value) || 0)}
+					onChange={(value) => onDaysWorkedChange(Math.min(365, Math.max(0, Number(value) || 0)))}
 				/>
 				<p className={helperTextClass}>
 					Chiffre d'affaires annuel estimé :{" "}
